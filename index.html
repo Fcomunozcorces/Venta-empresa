@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desempeño Venta Empresa · Oviedo</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+  :root{
+    --rojo:#FF0A00; --tinta:#1A1A1A; --papel:#FFFFFF; --panel:#F7F7F8;
+    --linea:#E6E6E8; --mute:#6B6B70; --mute2:#9A9AA0;
+    --pos:#0E7A4B; --neg:#D92D20; --pos-bg:#E9F6EF; --neg-bg:#FDEBEA;
+    --sombra:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.05);
+    --r:10px;
+    --ff:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:var(--ff);color:var(--tinta);background:var(--panel);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 20px 80px}
+
+  /* Header */
+  header.top{background:var(--tinta);color:#fff;padding:14px 0;position:sticky;top:0;z-index:40;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+  header.top .in{max-width:1240px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:14px}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .logo{width:34px;height:34px;border-radius:8px;background:var(--rojo);display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;flex:none;letter-spacing:-1px}
+  .brand h1{font-size:15px;margin:0;font-weight:700;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand .sub{font-size:11.5px;color:#b9b9c0;font-weight:400;margin-top:1px}
+  header.top .spacer{flex:1}
+  .pill-file{font-size:11.5px;color:#c9c9d0;background:rgba(255,255,255,.08);padding:5px 11px;border-radius:20px;white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis}
+
+  /* Upload */
+  .drop{background:var(--papel);border:2px dashed var(--linea);border-radius:14px;padding:52px 24px;text-align:center;margin:34px 0;transition:.15s;cursor:pointer}
+  .drop:hover,.drop.hot{border-color:var(--rojo);background:#fff}
+  .drop .ic{width:54px;height:54px;border-radius:12px;background:var(--panel);display:grid;place-items:center;margin:0 auto 14px;font-size:24px}
+  .drop h2{margin:0 0 6px;font-size:17px}
+  .drop p{margin:0;color:var(--mute);font-size:13px}
+  .drop .btn{margin-top:16px}
+  .btn{display:inline-flex;align-items:center;gap:7px;background:var(--rojo);color:#fff;border:0;border-radius:9px;padding:10px 18px;font-weight:600;font-size:13.5px;cursor:pointer;font-family:var(--ff);transition:.12s}
+  .btn:hover{filter:brightness(.93)}
+  .btn.ghost{background:var(--papel);color:var(--tinta);border:1px solid var(--linea)}
+  .btn.ghost:hover{border-color:var(--tinta);filter:none}
+  .btn.sm{padding:7px 13px;font-size:12.5px}
+  input[type=file]{display:none}
+
+  /* Controls */
+  .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:26px 0 18px}
+  .fld{display:flex;flex-direction:column;gap:5px}
+  .fld label{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--mute);font-weight:600}
+  select,.ctl{font-family:var(--ff);font-size:14px;padding:9px 12px;border:1px solid var(--linea);border-radius:9px;background:#fff;color:var(--tinta);min-width:220px;cursor:pointer}
+  select:focus,.ctl:focus{outline:2px solid var(--rojo);outline-offset:1px;border-color:var(--rojo)}
+  .controls .spacer{flex:1}
+  .toggle{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);cursor:pointer;user-select:none;padding-bottom:9px}
+  .toggle input{width:15px;height:15px;accent-color:var(--rojo);cursor:pointer}
+  .period-badge{font-size:12px;color:var(--mute);background:#fff;border:1px solid var(--linea);border-radius:20px;padding:6px 13px;font-weight:500}
+  .period-badge b{color:var(--tinta)}
+
+  /* Sections */
+  .sec{background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);box-shadow:var(--sombra);margin-bottom:18px;overflow:hidden}
+  .sec>h3{margin:0;padding:15px 20px;font-size:13.5px;font-weight:700;border-bottom:1px solid var(--linea);display:flex;align-items:center;gap:9px;letter-spacing:.2px}
+  .sec>h3 .tag{font-size:10.5px;font-weight:600;color:var(--mute);background:var(--panel);padding:2px 8px;border-radius:5px;letter-spacing:.4px}
+  .sec .bd{padding:18px 20px}
+  .sec.collapsible>h3{cursor:pointer}
+  .sec.collapsible>h3 .chev{margin-left:auto;color:var(--mute2);transition:.15s;font-size:12px}
+  .sec.collapsed .bd{display:none}
+  .sec.collapsed>h3 .chev{transform:rotate(-90deg)}
+
+  .accent-bar{height:3px;background:linear-gradient(90deg,var(--rojo),#ff5a52)}
+
+  /* Vendor hero */
+  .vhero{display:flex;align-items:center;gap:16px;padding:20px;border-bottom:1px solid var(--linea);background:linear-gradient(180deg,#fff,#fbfbfc)}
+  .vavatar{width:52px;height:52px;border-radius:12px;background:var(--tinta);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
+  .vhero .nm{font-size:20px;font-weight:800;letter-spacing:-.3px}
+  .vhero .rl{font-size:12.5px;color:var(--mute);margin-top:2px}
+  .vhero .rk{margin-left:auto;text-align:right}
+  .vhero .rk .big{font-size:24px;font-weight:800}
+  .vhero .rk .lb{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.5px}
+
+  /* KPI grid */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:0;border-bottom:1px solid var(--linea)}
+  .kpi{padding:16px 18px;border-right:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+  .kpi .lb{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.5px;font-weight:600;display:flex;align-items:center;gap:5px}
+  .kpi .vl{font-size:22px;font-weight:800;margin-top:4px;letter-spacing:-.5px}
+  .kpi .dl{font-size:12px;font-weight:600;margin-top:3px;display:inline-flex;align-items:center;gap:3px}
+  .kpi .sub2{font-size:11px;color:var(--mute2);margin-top:2px}
+  .up{color:var(--pos)} .down{color:var(--neg)} .flat{color:var(--mute2)}
+
+  /* YoY table */
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--linea)}
+  th{font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--mute);font-weight:700;background:var(--panel);position:sticky;top:0}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  tbody tr:hover{background:#fcfcfd}
+  .metric-row td:first-child{font-weight:600}
+  .dpill{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:6px;font-variant-numeric:tabular-nums}
+  .dpill.up{background:var(--pos-bg);color:var(--pos)}
+  .dpill.down{background:var(--neg-bg);color:var(--neg)}
+  .dpill.flat{background:var(--panel);color:var(--mute2)}
+
+  /* Monthly chart */
+  .chart{padding:8px 20px 18px}
+  .chart svg{width:100%;height:220px;display:block}
+  .legend{display:flex;gap:18px;font-size:12px;color:var(--mute);padding:2px 20px 14px}
+  .legend .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+  /* Mix bars */
+  .mix{display:flex;flex-direction:column;gap:9px}
+  .mixrow{display:grid;grid-template-columns:180px 1fr 92px 62px;align-items:center;gap:12px;font-size:12.5px}
+  .mixrow .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+  .mixbar{height:16px;background:var(--panel);border-radius:5px;overflow:hidden}
+  .mixbar>span{display:block;height:100%;background:var(--rojo);border-radius:5px}
+  .mixrow .amt{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  .mixrow .pc{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums;font-size:11.5px}
+
+  /* tabs */
+  .tabs{display:flex;gap:2px;padding:14px 20px 0;border-bottom:1px solid var(--linea);flex-wrap:wrap}
+  .tab{padding:9px 14px;font-size:13px;font-weight:600;color:var(--mute);cursor:pointer;border-radius:8px 8px 0 0;border:1px solid transparent;border-bottom:0;position:relative;top:1px}
+  .tab .cnt{display:inline-block;background:var(--panel);color:var(--mute);font-size:11px;font-weight:700;border-radius:20px;padding:1px 7px;margin-left:6px}
+  .tab.on{color:var(--tinta);background:#fff;border-color:var(--linea)}
+  .tab.on .cnt{background:var(--rojo);color:#fff}
+  .tab.alert.on .cnt{background:var(--neg)}
+  .tabpane{display:none} .tabpane.on{display:block}
+  .pane-note{font-size:12px;color:var(--mute);padding:12px 20px 4px}
+
+  .tblwrap{max-height:420px;overflow:auto}
+  .flag{font-size:10px;font-weight:700;padding:1px 6px;border-radius:5px;letter-spacing:.3px}
+  .flag.new{background:var(--pos-bg);color:var(--pos)}
+  .flag.keep{background:#EAF1FB;color:#2456B8}
+
+  /* team ranking */
+  .rankwrap{overflow:auto}
+  tr.vrow{cursor:pointer}
+  tr.vrow:hover{background:#fbf3f2}
+  tr.vrow.sel{background:#fdece9;box-shadow:inset 3px 0 0 var(--rojo)}
+  .mini{font-size:11px;color:var(--mute2)}
+
+  /* coach */
+  .coach-bd{padding:0}
+  .coach-head{display:flex;align-items:center;gap:12px;padding:16px 20px}
+  .coach-av{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--rojo),#ff6a63);display:grid;place-items:center;color:#fff;font-weight:800;flex:none}
+  .coach-head .t{font-weight:700}
+  .coach-head .s{font-size:12px;color:var(--mute)}
+  .coach-out{padding:4px 20px 20px;font-size:13.5px;line-height:1.6}
+  .coach-out h4{font-size:13px;margin:16px 0 6px;color:var(--rojo);text-transform:uppercase;letter-spacing:.5px}
+  .coach-out ul{margin:6px 0;padding-left:20px}
+  .coach-out li{margin:4px 0}
+  .coach-out p{margin:8px 0}
+  .spin{width:15px;height:15px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:inline-block}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .note{font-size:12.5px;color:var(--mute);background:var(--panel);border:1px solid var(--linea);border-radius:9px;padding:12px 14px;margin:0 20px 18px;line-height:1.55}
+  .note code{background:#fff;border:1px solid var(--linea);padding:1px 5px;border-radius:4px;font-size:11.5px}
+
+  /* Contribución / concentración */
+  .contrib-intro{font-size:12.5px;color:var(--mute);line-height:1.55;margin-bottom:16px;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;justify-content:space-between}
+  .contrib-intro b{color:var(--tinta)}
+  .segmented{display:inline-flex;border:1px solid var(--linea);border-radius:9px;overflow:hidden;flex:none;background:#fff}
+  .seg{border:0;background:#fff;color:var(--mute);font-family:var(--ff);font-size:12.5px;font-weight:600;padding:8px 14px;cursor:pointer;transition:.12s;white-space:nowrap}
+  .seg+.seg{border-left:1px solid var(--linea)}
+  .seg.on{background:var(--tinta);color:#fff}
+  .seg:not(.on):hover{background:var(--panel)}
+  .concentr{display:grid;grid-template-columns:1fr auto auto;border:1px solid var(--linea);border-radius:9px;overflow:hidden;margin-bottom:22px;font-size:12.5px}
+  .concentr .ch{background:var(--panel);font-weight:700;color:var(--mute);font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;padding:9px 14px;border-bottom:1px solid var(--linea)}
+  .concentr .cl{padding:11px 14px;border-bottom:1px solid var(--linea)}
+  .concentr .cv{padding:11px 14px;border-bottom:1px solid var(--linea);text-align:right;font-variant-numeric:tabular-nums;font-weight:700;min-width:118px}
+  .concentr .cv .sm{font-weight:500;color:var(--mute2);font-size:11px}
+  .concentr>div:nth-last-child(-n+3){border-bottom:0}
+  .concentr .hl{color:var(--rojo)}
+  .cblock{margin-bottom:24px}
+  .cblock:last-child{margin-bottom:2px}
+  .cblock .ct{font-size:13px;font-weight:700;margin:0 0 2px}
+  .cblock .cn{font-size:11.5px;color:var(--mute);font-weight:500}
+  .pareto{width:100%;height:148px;display:block;margin:8px 0 12px}
+  .mtd{color:var(--mute)}
+  .mgood{color:var(--pos);font-weight:700}
+  .mbad{color:var(--neg);font-weight:700}
+  .mmid{color:var(--tinta);font-weight:600}
+
+  .empty{color:var(--mute);font-size:13px;text-align:center;padding:34px 20px}
+  .hidden{display:none!important}
+  .footy{text-align:center;color:var(--mute2);font-size:11.5px;margin-top:26px}
+  @media(max-width:720px){
+    .mixrow{grid-template-columns:120px 1fr 70px;} .mixrow .pc{display:none}
+    .vhero .rk{display:none}
+    select,.ctl{min-width:0;width:100%}
+    .fld{flex:1;min-width:150px}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <div class="brand">
+      <div class="logo" id="logoBox">O</div>
+      <div>
+        <h1>Desempeño Venta Empresa</h1>
+        <div class="sub">Portal de inteligencia · Ferretería Oviedo</div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <div class="pill-file hidden" id="filePill"></div>
+    <button class="btn ghost sm hidden" id="btnReload">Cambiar archivo</button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- Upload -->
+  <div id="uploadView">
+    <div class="drop" id="drop">
+      <div class="ic">📊</div>
+      <h2>Sube el reporte de ventas por vendedor</h2>
+      <p>Arrastra aquí el Excel de <b>venta empresa</b> (abierto por cliente y por producto) o selecciónalo.<br>El archivo se procesa completo en tu navegador; nada se sube a un servidor.</p>
+      <button class="btn" id="btnPick">Seleccionar Excel</button>
+      <input type="file" id="fileInput" accept=".xlsx,.xls,.xlsm">
+    </div>
+    <div class="note" style="margin:0">
+      <b>¿Qué espera la app?</b> El export estándar del ERP con columnas de Vendedor, Nº Doc, Fecha Emisión, Cliente, Hiper Familia / Familia / Sub Familia, Producto, Cantidad, Valor Neto y Margen. Detecta los encabezados automáticamente y descarta las filas de subtotales.
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashView" class="hidden">
+
+    <div class="controls">
+      <div class="fld">
+        <label>Vendedor</label>
+        <select id="selVendor"></select>
+      </div>
+      <div class="fld">
+        <label>Período de análisis</label>
+        <select id="selPeriod"></select>
+      </div>
+      <div class="spacer"></div>
+      <span class="period-badge" id="periodBadge"></span>
+      <button class="btn ghost sm" id="btnExport">⭳ Exportar ficha</button>
+    </div>
+
+    <!-- Team ranking -->
+    <div class="sec collapsible" id="secTeam">
+      <div class="accent-bar"></div>
+      <h3 onclick="toggleSec('secTeam')">Ranking del equipo
+        <span class="tag" id="teamTag"></span>
+        <label class="toggle" style="margin-left:auto;padding:0" onclick="event.stopPropagation()">
+          <input type="checkbox" id="chkAll"> <span>Incluir vendedores de bajo volumen</span>
+        </label>
+        <span class="chev">▾</span>
+      </h3>
+      <div class="bd" style="padding:0">
+        <div class="rankwrap"><table id="teamTable"></table></div>
+      </div>
+    </div>
+
+    <!-- Vendor card -->
+    <div class="sec" id="secVendor">
+      <div class="accent-bar"></div>
+      <div class="vhero" id="vhero"></div>
+      <div class="kpis" id="kpis"></div>
+    </div>
+
+    <!-- Coach / Ovidator -->
+    <div class="sec" id="secCoach">
+      <h3>Diagnóstico Ovidator <span class="tag">IA</span>
+        <button class="btn sm" id="btnCoach" style="margin-left:auto">✦ Generar diagnóstico</button>
+      </h3>
+      <div class="coach-bd">
+        <div class="coach-out" id="coachOut">
+          <div class="empty">Genera un diagnóstico narrativo del vendedor: lectura de su gestión, riesgos y foco de acción para la próxima reunión.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- YoY -->
+    <div class="sec" id="secYoY">
+      <h3>Comparación año contra año <span class="tag" id="yoyTag"></span></h3>
+      <div class="bd" style="padding:0"><table id="yoyTable"></table></div>
+    </div>
+
+    <!-- Monthly trend -->
+    <div class="sec" id="secTrend">
+      <h3>Evolución mensual de venta neta</h3>
+      <div class="legend" id="trendLegend"></div>
+      <div class="chart" id="trendChart"></div>
+    </div>
+
+    <!-- Mix -->
+    <div class="sec" id="secMix">
+      <h3>Mix de venta por familia <span class="tag" id="mixTag"></span></h3>
+      <div class="bd"><div class="mix" id="mixBox"></div></div>
+    </div>
+
+    <!-- Contribución y concentración -->
+    <div class="sec" id="secContrib">
+      <div class="accent-bar"></div>
+      <h3>Contribución y concentración <span class="tag" id="contribTag"></span></h3>
+      <div class="bd" id="contribBox"></div>
+    </div>
+
+    <!-- Clients -->
+    <div class="sec" id="secClients">
+      <h3>Gestión de cartera de clientes</h3>
+      <div class="tabs" id="cliTabs"></div>
+      <div id="cliPanes"></div>
+    </div>
+
+    <!-- Top products -->
+    <div class="sec collapsible collapsed" id="secProd">
+      <h3 onclick="toggleSec('secProd')">Productos más vendidos <span class="tag" id="prodTag"></span><span class="chev">▾</span></h3>
+      <div class="bd" style="padding:0"><div class="tblwrap"><table id="prodTable"></table></div></div>
+    </div>
+
+    <div class="footy" id="footy"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   Config
+   ============================================================ */
+// Mapa opcional login -> nombre real. Rellénalo para mostrar nombres.
+const VENDOR_NAMES = {
+  // "RMORAR": "Rodrigo Mora",
+  // "NACEVEDO": "Nicolás Acevedo",
+};
+// Familias que son cuentas contables (no productos) — se marcan aparte del mix.
+const NON_PRODUCT_FAMS = ["INGRESOS OPERACIONALES","GASTOS OPERACION","ACTIVOS","COSTO OPERACION"];
+const MIN_VENTA_VENDOR = 3_000_000; // umbral para "vendedor con volumen"
+const CLP = n => "$" + Math.round(n||0).toLocaleString("es-CL");
+const CLPk = n => { const a=Math.abs(n); if(a>=1e9) return "$"+(n/1e9).toFixed(1)+"MM"; if(a>=1e6) return "$"+(n/1e6).toFixed(1)+"M"; if(a>=1e3) return "$"+(n/1e3).toFixed(0)+"k"; return "$"+Math.round(n); };
+const PC = n => (n>=0?"+":"") + n.toFixed(1) + "%";
+const norm = s => (s==null?"":String(s)).trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const MES=["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+
+let RAW=[];         // registros de detalle
+let YEARS=[];       // años presentes ordenados
+let PERIODS=[];     // definiciones de período
+let curVendor=null, curPeriod=0;
+
+/* ============================================================
+   Carga y parseo
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const drop=$("drop"), fileInput=$("fileInput");
+$("btnPick").onclick = ()=>fileInput.click();
+$("btnReload").onclick = ()=>location.reload();
+drop.onclick = e => { if(e.target.tagName!=="BUTTON") fileInput.click(); };
+;["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("hot");}));
+;["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("hot");}));
+drop.addEventListener("drop",e=>{ if(e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+fileInput.onchange = e=>{ if(e.target.files[0]) handleFile(e.target.files[0]); };
+
+function handleFile(file){
+  $("filePill").textContent = "📄 " + file.name;
+  const rd = new FileReader();
+  rd.onload = ev => {
+    try{
+      const wb = XLSX.read(new Uint8Array(ev.target.result), {type:"array", cellDates:true});
+      parseWorkbook(wb, file.name);
+    }catch(err){ alert("No pude leer el archivo: "+err.message); console.error(err); }
+  };
+  rd.readAsArrayBuffer(file);
+}
+
+function findCol(headers, tests){ // tests: array de funciones norm->bool, primer match gana
+  for(const t of tests){ for(let i=0;i<headers.length;i++){ if(headers[i]!=null && t(norm(headers[i]))) return i; } }
+  return -1;
+}
+
+function parseWorkbook(wb, fname){
+  // recorrer hojas buscando la que tiene la tabla de detalle
+  let best=null;
+  for(const sn of wb.SheetNames){
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets[sn], {header:1, raw:true, defval:null});
+    // encontrar fila de encabezado
+    let hr=-1;
+    for(let i=0;i<Math.min(rows.length,25);i++){
+      const line = rows[i].map(norm).join("|");
+      if(line.includes("VENDEDOR") && line.includes("VALOR NETO")){ hr=i; break; }
+    }
+    if(hr<0) continue;
+    const H = rows[hr];
+    const C = {
+      vend:  findCol(H,[h=>h==="VENDEDOR"]),
+      resp:  findCol(H,[h=>h.includes("RESPONSABLE")]),
+      doc:   findCol(H,[h=>h.includes("DOC")]),
+      fecha: findCol(H,[h=>h.includes("FECHA")]),
+      cli:   findCol(H,[h=>h==="CLIENTE"]),
+      hiper: findCol(H,[h=>h.includes("HIPER")]),
+      sub:   findCol(H,[h=>h.includes("SUB FAMILIA")||h.includes("SUBFAMILIA")]),
+      fam:   findCol(H,[h=>h==="FAMILIA"]),
+      prod:  findCol(H,[h=>h.includes("PRODUCTO")]),
+      cant:  findCol(H,[h=>h.includes("CANTIDAD")]),
+      neto:  findCol(H,[h=>h.includes("VALOR NETO")||h==="NETO"]),
+      margen:findCol(H,[h=>h==="MARGEN"||h==="MARGEN ($)"]),
+      mpct:  findCol(H,[h=>h.includes("MARGEN") && h.includes("%")]),
+    };
+    if(C.vend<0||C.neto<0) continue;
+    best={sn,rows,hr,C}; break;
+  }
+  if(!best){ alert("No encontré la tabla de detalle (fila con Vendedor y Valor Neto). Revisa que sea el export correcto."); return; }
+
+  const {rows,hr,C}=best;
+  const recs=[];
+  for(let i=hr+1;i<rows.length;i++){
+    const r=rows[i]; if(!r) continue;
+    const vRaw=r[C.vend];
+    if(vRaw==null||vRaw==="") continue;
+    const vN=norm(vRaw);
+    if(vN.includes("SUBTOTAL")||vN.includes("TOTALES")||vN.startsWith("TOTAL ")) continue; // subtotales ERP
+    const fecha = C.fecha>=0 ? toDate(r[C.fecha]) : null;
+    const neto = num(r[C.neto]);
+    if(fecha==null) continue;
+    recs.push({
+      vend: vN,
+      resp: C.resp>=0? norm(r[C.resp]) : "",
+      doc: String(r[C.doc]!=null?r[C.doc]:("_"+i)),
+      y: fecha.getFullYear(), m: fecha.getMonth()+1,
+      cli: C.cli>=0? String(r[C.cli]||"").trim() : "",
+      hiper: C.hiper>=0? String(r[C.hiper]||"").trim() : "",
+      fam: C.fam>=0? String(r[C.fam]||"").trim() : "",
+      sub: C.sub>=0? String(r[C.sub]||"").trim() : "",
+      prod: C.prod>=0? String(r[C.prod]||"").trim() : "",
+      cant: C.cant>=0? num(r[C.cant]) : 0,
+      neto,
+      margen: C.margen>=0? num(r[C.margen]) : 0,
+    });
+  }
+  if(!recs.length){ alert("El archivo no tiene filas de detalle válidas."); return; }
+  RAW=recs;
+  YEARS=[...new Set(recs.map(r=>r.y))].sort();
+  buildPeriods();
+  bootDashboard(fname);
+}
+
+function num(v){ if(v==null||v==="") return 0; if(typeof v==="number") return v; const n=parseFloat(String(v).replace(/[^0-9.\-]/g,"")); return isNaN(n)?0:n; }
+function toDate(v){
+  if(v instanceof Date && !isNaN(v)) return v;
+  if(typeof v==="number"){ const d=new Date(Date.UTC(1899,11,30)+v*864e5); return isNaN(d)?null:d; }
+  const d=new Date(v); return isNaN(d)?null:d;
+}
+
+/* ============================================================
+   Períodos (comparación año contra año, mismo tramo)
+   ============================================================ */
+function buildPeriods(){
+  PERIODS=[];
+  const last=YEARS[YEARS.length-1];
+  const prev=YEARS.length>1?YEARS[YEARS.length-2]:null;
+  // mes máximo del último año
+  const maxM=Math.max(...RAW.filter(r=>r.y===last).map(r=>r.m));
+  if(prev!=null){
+    PERIODS.push({
+      key:"yoy", label:`${MES[0]}–${MES[maxM-1]} · ${last} vs ${prev}`,
+      curY:last, prevY:prev, months:range(1,maxM), sameTramo:true,
+      curLbl:`${MES[0]}–${MES[maxM-1]} ${last}`, prevLbl:`${MES[0]}–${MES[maxM-1]} ${prev}`
+    });
+    PERIODS.push({
+      key:"full", label:`Año ${last} (a la fecha) vs ${prev} completo`,
+      curY:last, prevY:prev, months:range(1,12), curMonthsMax:maxM, sameTramo:false,
+      curLbl:`${last} (${MES[0]}–${MES[maxM-1]})`, prevLbl:`${prev} completo`
+    });
+  }
+  // cada año individual, sin comparación
+  YEARS.slice().reverse().forEach(y=>{
+    PERIODS.push({ key:"y"+y, label:`Solo ${y}`, curY:y, prevY:null, months:range(1,12), curLbl:`${y}`, prevLbl:"" });
+  });
+  curPeriod=0;
+}
+function range(a,b){ const o=[]; for(let i=a;i<=b;i++) o.push(i); return o; }
+
+/* ============================================================
+   Motor de cálculo
+   ============================================================ */
+// filtra registros de un vendedor en (año, meses)
+function slice(vend, y, months){
+  return RAW.filter(r=>r.vend===vend && r.y===y && months.includes(r.m));
+}
+// KPIs de un conjunto de registros
+function kpis(rows){
+  // agrupar por documento para separar facturas de notas de crédito
+  const docTot={};
+  rows.forEach(r=>{ docTot[r.doc]=(docTot[r.doc]||0)+r.neto; });
+  const facDocs=new Set(), ncDocs=new Set();
+  for(const d in docTot){ (docTot[d]>=0?facDocs:ncDocs).add(d); }
+  let ventaFac=0, dev=0, margen=0;
+  const cliFac=new Set(), fams=new Set();
+  rows.forEach(r=>{
+    margen+=r.margen;
+    if(facDocs.has(r.doc)){ ventaFac+=r.neto; if(r.cli) cliFac.add(r.cli); if(r.fam) fams.add(r.fam); }
+    else { dev+= -r.neto; }
+  });
+  const ventaNeta=ventaFac-dev;
+  const nFac=facDocs.size, nCli=cliFac.size;
+  return {
+    ventaNeta, ventaFac, dev, margen,
+    margenPct: ventaNeta? margen/ventaNeta*100 : 0,
+    nFac, nNC: ncDocs.size, nCli,
+    ticket: nFac? ventaFac/nFac : 0,
+    frecuencia: nCli? nFac/nCli : 0,
+    devPct: ventaFac? dev/ventaFac*100 : 0,
+    nFamilias: fams.size,
+    clientes: cliFac,
+  };
+}
+// venta neta total de un vendedor en un período (para ranking)
+function ventaVendor(vend,p){
+  const rows = p.sameTramo!==false
+    ? slice(vend,p.curY,p.months)
+    : slice(vend,p.curY, range(1, p.curMonthsMax||12));
+  return kpis(rows);
+}
+function prevKpis(vend,p){
+  if(p.prevY==null) return null;
+  return kpis(slice(vend,p.prevY,p.months));
+}
+function curRows(vend,p){
+  return p.sameTramo!==false ? slice(vend,p.curY,p.months) : slice(vend,p.curY,range(1,p.curMonthsMax||12));
+}
+function delta(cur,prev){ if(prev==null||prev===0) return null; return (cur-prev)/Math.abs(prev)*100; }
+
+// lista de vendedores con actividad, ordenados por venta del período
+function vendorList(p, includeAll){
+  const set=[...new Set(RAW.map(r=>r.vend))];
+  const arr=set.map(v=>({v, k:ventaVendor(v,p)}));
+  const flt=includeAll?arr:arr.filter(o=>o.k.ventaFac>=MIN_VENTA_VENDOR);
+  flt.sort((a,b)=>b.k.ventaFac-a.k.ventaFac);
+  return flt;
+}
+
+// análisis de cartera: nuevos / mantenidos / fuga  (año curso vs año previo completo)
+function carteraAnalysis(vend,p){
+  const curY=p.curY, prevY=p.prevY;
+  const cur = new Map();   // cliente -> {venta, ultMes}
+  const prev= new Map();
+  RAW.forEach(r=>{
+    if(r.vend!==vend||!r.cli) return;
+    if(r.y===curY && r.neto>0){ const o=cur.get(r.cli)||{venta:0,ult:0}; o.venta+=r.neto; o.ult=Math.max(o.ult,r.m); cur.set(r.cli,o); }
+    if(prevY!=null && r.y===prevY && r.neto>0){ const o=prev.get(r.cli)||{venta:0,ult:0}; o.venta+=r.neto; o.ult=Math.max(o.ult,r.m); prev.set(r.cli,o); }
+  });
+  const nuevos=[], mantiene=[], fuga=[];
+  cur.forEach((o,c)=>{ if(prev.has(c)) mantiene.push({c, cur:o.venta, prev:prev.get(c).venta, ult:o.ult}); else nuevos.push({c, cur:o.venta, ult:o.ult}); });
+  if(prevY!=null) prev.forEach((o,c)=>{ if(!cur.has(c)) fuga.push({c, prev:o.venta, ult:o.ult}); });
+  nuevos.sort((a,b)=>b.cur-a.cur);
+  mantiene.sort((a,b)=>b.cur-a.cur);
+  fuga.sort((a,b)=>b.prev-a.prev);
+  return {nuevos, mantiene, fuga, curY, prevY};
+}
+
+/* ============================================================
+   Boot dashboard
+   ============================================================ */
+function bootDashboard(fname){
+  $("uploadView").classList.add("hidden");
+  $("dashView").classList.remove("hidden");
+  $("filePill").classList.remove("hidden");
+  $("btnReload").classList.remove("hidden");
+
+  const selP=$("selPeriod"); selP.innerHTML=PERIODS.map((p,i)=>`<option value="${i}">${p.label}</option>`).join("");
+  selP.value=0;
+  selP.onchange=()=>{ curPeriod=+selP.value; refreshAll(); };
+  $("chkAll").onchange=refreshAll;
+  $("selVendor").onchange=()=>{ curVendor=$("selVendor").value; renderVendor(); };
+  $("btnExport").onclick=exportFicha;
+  $("btnCoach").onclick=runCoach;
+  $("footy").textContent=`${RAW.length.toLocaleString("es-CL")} líneas de detalle · ${YEARS.join(" – ")} · ${new Set(RAW.map(r=>r.cli)).size.toLocaleString("es-CL")} clientes · archivo: ${fname}`;
+  refreshAll();
+}
+
+function refreshAll(){
+  const p=PERIODS[curPeriod];
+  $("periodBadge").innerHTML = p.prevY!=null ? `Comparando <b>${p.curLbl}</b> vs <b>${p.prevLbl}</b>` : `Período: <b>${p.curLbl}</b>`;
+  renderTeam();
+  // vendedor por defecto: el de mayor venta si el actual no está en lista
+  const list=vendorList(p, $("chkAll").checked);
+  const opts=list.map(o=>`<option value="${o.v}">${dispName(o.v)} — ${CLPk(o.k.ventaFac)}</option>`).join("");
+  $("selVendor").innerHTML=opts;
+  if(!curVendor || !list.find(o=>o.v===curVendor)) curVendor = list.length?list[0].v:null;
+  $("selVendor").value=curVendor||"";
+  renderVendor();
+}
+
+function dispName(v){ return VENDOR_NAMES[v] || v; }
+function initials(v){ const n=dispName(v).replace(/[^A-Za-zÁÉÍÓÚÑ ]/g,"").trim(); const parts=n.split(/\s+/); return ((parts[0]||v)[0]+(parts[1]?parts[1][0]:(v[1]||""))).toUpperCase(); }
+
+function toggleSec(id){ $(id).classList.toggle("collapsed"); }
+
+/* ---------- Team ranking ---------- */
+function renderTeam(){
+  const p=PERIODS[curPeriod];
+  const list=vendorList(p, $("chkAll").checked);
+  $("teamTag").textContent = `${list.length} vendedores · ${p.curLbl}`;
+  const totV=list.reduce((s,o)=>s+o.k.ventaFac,0);
+  let html=`<thead><tr>
+    <th>#</th><th>Vendedor</th><th class="num">Venta neta</th>
+    ${p.prevY!=null?'<th class="num">Var. año</th>':''}
+    <th class="num">Clientes</th><th class="num">Ticket prom.</th><th class="num">Margen</th><th class="num">% del canal</th>
+  </tr></thead><tbody>`;
+  list.forEach((o,i)=>{
+    const pk = p.prevY!=null? prevKpis(o.v,p):null;
+    const dv = pk? delta(o.k.ventaNeta, pk.ventaNeta):null;
+    html+=`<tr class="vrow ${o.v===curVendor?'sel':''}" data-v="${o.v}">
+      <td class="mini">${i+1}</td>
+      <td><b>${dispName(o.v)}</b>${VENDOR_NAMES[o.v]?`<div class="mini">${o.v}</div>`:''}</td>
+      <td class="num"><b>${CLP(o.k.ventaNeta)}</b></td>
+      ${p.prevY!=null?`<td class="num">${dpill(dv)}</td>`:''}
+      <td class="num">${o.k.nCli}</td>
+      <td class="num">${CLP(o.k.ticket)}</td>
+      <td class="num">${o.k.margenPct.toFixed(1)}%</td>
+      <td class="num mini">${totV?(o.k.ventaFac/totV*100).toFixed(1):0}%</td>
+    </tr>`;
+  });
+  html+="</tbody>";
+  const t=$("teamTable"); t.innerHTML=html;
+  t.querySelectorAll("tr.vrow").forEach(tr=>tr.onclick=()=>{ curVendor=tr.dataset.v; $("selVendor").value=curVendor; renderVendor(); t.querySelectorAll("tr.vrow").forEach(x=>x.classList.toggle("sel",x.dataset.v===curVendor)); });
+}
+function dpill(d){ if(d==null) return '<span class="dpill flat">—</span>'; const cls=d>1?'up':(d<-1?'down':'flat'); const ar=d>1?'▲':(d<-1?'▼':'•'); return `<span class="dpill ${cls}">${ar} ${PC(d)}</span>`; }
+
+/* ---------- Vendor card ---------- */
+function renderVendor(){
+  if(!curVendor){ return; }
+  const p=PERIODS[curPeriod];
+  const cur=kpis(curRows(curVendor,p));
+  const prev=prevKpis(curVendor,p);
+  const list=vendorList(p, true);
+  const rank=list.findIndex(o=>o.v===curVendor)+1;
+
+  // hero
+  $("vhero").innerHTML=`
+    <div class="vavatar">${initials(curVendor)}</div>
+    <div>
+      <div class="nm">${dispName(curVendor)}</div>
+      <div class="rl">Vendedor venta empresa · ${VENDOR_NAMES[curVendor]?curVendor+' · ':''}${p.curLbl}</div>
+    </div>
+    <div class="rk"><div class="big">#${rank}</div><div class="lb">en venta del equipo</div></div>`;
+
+  // KPIs
+  const K=[
+    {lb:"Venta neta", vl:CLP(cur.ventaNeta), d:prev?delta(cur.ventaNeta,prev.ventaNeta):null, sub:prev?`vs ${CLPk(prev.ventaNeta)}`:""},
+    {lb:"Margen", vl:cur.margenPct.toFixed(1)+"%", d:prev?(cur.margenPct-prev.margenPct):null, dRaw:true, sub:CLP(cur.margen)+" $"},
+    {lb:"Clientes atendidos", vl:cur.nCli, d:prev?delta(cur.nCli,prev.nCli):null, sub:prev?`vs ${prev.nCli}`:""},
+    {lb:"Ticket promedio", vl:CLP(cur.ticket), d:prev?delta(cur.ticket,prev.ticket):null, sub:`${cur.nFac.toLocaleString("es-CL")} facturas`},
+    {lb:"Frecuencia", vl:cur.frecuencia.toFixed(1), d:prev?delta(cur.frecuencia,prev.frecuencia):null, sub:"facturas / cliente"},
+    {lb:"Amplitud de mix", vl:cur.nFamilias, d:prev?delta(cur.nFamilias,prev.nFamilias):null, sub:"familias vendidas"},
+    {lb:"Devoluciones (NC)", vl:cur.devPct.toFixed(1)+"%", d:prev?(cur.devPct-prev.devPct):null, dRaw:true, invert:true, sub:CLP(cur.dev)},
+  ];
+  $("kpis").innerHTML=K.map(k=>{
+    let dl="";
+    if(k.d!=null){
+      const good = k.invert ? k.d<0 : k.d>0;
+      const bad  = k.invert ? k.d>0 : k.d<0;
+      const cls = Math.abs(k.d)<(k.dRaw?0.2:1)?'flat':(good?'up':(bad?'down':'flat'));
+      const ar  = cls==='up'?'▲':(cls==='down'?'▼':'•');
+      const txt = k.dRaw ? (k.d>=0?'+':'')+k.d.toFixed(1)+' pts' : PC(k.d);
+      dl=`<div class="dl ${cls}">${ar} ${txt}</div>`;
+    }
+    return `<div class="kpi"><div class="lb">${k.lb}</div><div class="vl">${k.vl}</div>${dl}<div class="sub2">${k.sub||""}</div></div>`;
+  }).join("");
+
+  renderYoY(cur,prev,p);
+  renderTrend();
+  renderMix(p);
+  renderContrib(p);
+  renderClients(p);
+  renderProds(p);
+}
+
+/* ---------- YoY table ---------- */
+function renderYoY(cur,prev,p){
+  const sec=$("secYoY");
+  if(!prev){ sec.classList.add("hidden"); return; } sec.classList.remove("hidden");
+  $("yoyTag").textContent = `${p.prevLbl} → ${p.curLbl}`;
+  const rows=[
+    ["Venta neta", CLP(prev.ventaNeta), CLP(cur.ventaNeta), delta(cur.ventaNeta,prev.ventaNeta)],
+    ["Margen $", CLP(prev.margen), CLP(cur.margen), delta(cur.margen,prev.margen)],
+    ["Margen %", prev.margenPct.toFixed(1)+"%", cur.margenPct.toFixed(1)+"%", cur.margenPct-prev.margenPct, true],
+    ["Facturas emitidas", prev.nFac.toLocaleString("es-CL"), cur.nFac.toLocaleString("es-CL"), delta(cur.nFac,prev.nFac)],
+    ["Ticket promedio", CLP(prev.ticket), CLP(cur.ticket), delta(cur.ticket,prev.ticket)],
+    ["Clientes atendidos", prev.nCli, cur.nCli, delta(cur.nCli,prev.nCli)],
+    ["Frecuencia (fact./cliente)", prev.frecuencia.toFixed(1), cur.frecuencia.toFixed(1), delta(cur.frecuencia,prev.frecuencia)],
+    ["Familias vendidas", prev.nFamilias, cur.nFamilias, delta(cur.nFamilias,prev.nFamilias)],
+    ["Devoluciones (NC)", CLP(prev.dev), CLP(cur.dev), delta(cur.dev,prev.dev), false, true],
+  ];
+  let h=`<thead><tr><th>Indicador</th><th class="num">${p.prevLbl}</th><th class="num">${p.curLbl}</th><th class="num">Variación</th></tr></thead><tbody>`;
+  rows.forEach(r=>{
+    const [nm,a,b,d,isPts,inv]=r;
+    let pill;
+    if(d==null) pill='<span class="dpill flat">—</span>';
+    else{ const good=inv?d<0:d>0; const cls=Math.abs(d)<(isPts?0.2:1)?'flat':(good?'up':'down'); const ar=cls==='up'?'▲':(cls==='down'?'▼':'•'); pill=`<span class="dpill ${cls}">${ar} ${isPts?((d>=0?'+':'')+d.toFixed(1)+' pts'):PC(d)}</span>`; }
+    h+=`<tr class="metric-row"><td>${nm}</td><td class="num">${a}</td><td class="num"><b>${b}</b></td><td class="num">${pill}</td></tr>`;
+  });
+  $("yoyTable").innerHTML=h+"</tbody>";
+}
+
+/* ---------- Monthly trend (SVG) ---------- */
+function renderTrend(){
+  const months=[]; // {y,m,val} continuo
+  YEARS.forEach(y=>{ for(let m=1;m<=12;m++){ const has=RAW.some(r=>r.y===y&&r.m===m); if(has||y<YEARS[YEARS.length-1]|| (y===YEARS[YEARS.length-1])) { const val=RAW.filter(r=>r.vend===curVendor&&r.y===y&&r.m===m).reduce((s,r)=>s+r.neto,0); const anyThatMonth=RAW.some(r=>r.y===y&&r.m===m); if(anyThatMonth) months.push({y,m,val}); } } });
+  const max=Math.max(1,...months.map(o=>o.val));
+  const W=1000, H=200, pad=28, bw=(W-2)/months.length;
+  const colY={}; const palette=["#1A1A1A","#FF0A00","#8a8a90"];
+  YEARS.forEach((y,i)=>colY[y]=palette[i%palette.length]);
+  let bars="", labels="";
+  months.forEach((o,i)=>{
+    const bh=Math.max(0,(o.val/max)*(H-pad-6));
+    const x=i*bw+1, y=H-pad-bh;
+    bars+=`<rect x="${x+bw*0.12}" y="${y}" width="${bw*0.76}" height="${bh}" rx="2" fill="${colY[o.y]}"><title>${MES[o.m-1]} ${o.y}: ${CLP(o.val)}</title></rect>`;
+    if(months.length<=24 || o.m%2===1) labels+=`<text x="${x+bw/2}" y="${H-pad+13}" font-size="9" fill="#9A9AA0" text-anchor="middle">${MES[o.m-1]}${o.m===1?"'"+String(o.y).slice(2):""}</text>`;
+  });
+  // línea base
+  const grid=`<line x1="0" y1="${H-pad}" x2="${W}" y2="${H-pad}" stroke="#E6E6E8"/>`;
+  $("trendChart").innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${grid}${bars}${labels}</svg>`;
+  $("trendLegend").innerHTML=YEARS.map(y=>`<span><span class="dot" style="background:${colY[y]}"></span>${y}</span>`).join("") + `<span style="margin-left:auto">Máx mensual: ${CLP(max)}</span>`;
+}
+
+/* ---------- Mix ---------- */
+function renderMix(p){
+  const rows=curRows(curVendor,p).filter(r=>r.neto>0);
+  const byFam={};
+  rows.forEach(r=>{ const f=r.hiper||"(sin familia)"; byFam[f]=(byFam[f]||0)+r.neto; });
+  const arr=Object.entries(byFam).sort((a,b)=>b[1]-a[1]);
+  const tot=arr.reduce((s,o)=>s+o[1],0);
+  $("mixTag").textContent=`${arr.length} familias · ${p.curLbl}`;
+  const max=arr.length?arr[0][1]:1;
+  $("mixBox").innerHTML=arr.map(([f,v])=>{
+    const isAcc=NON_PRODUCT_FAMS.includes(norm(f));
+    return `<div class="mixrow">
+      <div class="nm" title="${f}">${f}${isAcc?' <span class="mini">(contable)</span>':''}</div>
+      <div class="mixbar"><span style="width:${(v/max*100).toFixed(1)}%;${isAcc?'background:#c9c9d0':''}"></span></div>
+      <div class="amt">${CLP(v)}</div>
+      <div class="pc">${tot?(v/tot*100).toFixed(1):0}%</div>
+    </div>`;
+  }).join("") || '<div class="empty">Sin venta en el período.</div>';
+}
+
+/* ---------- Contribución y concentración (Pareto 80/20) ---------- */
+let contribMetric = "margen"; // "margen" | "venta"
+
+// agrega por cliente y por producto para el vendedor+período
+// venta = líneas facturadas (neto>0), margen = columna Margen del ERP (con signo, NC restan)
+function contribData(vend,p){
+  const rows=curRows(vend,p);
+  const cli={}, prod={};
+  rows.forEach(r=>{
+    const c=(r.cli&&String(r.cli).trim())?r.cli:"(sin cliente)";
+    if(!cli[c]) cli[c]={venta:0,margen:0};
+    cli[c].margen+=r.margen; if(r.neto>0) cli[c].venta+=r.neto;
+    const pk=(r.prod&&String(r.prod).trim())?r.prod:"(sin producto)";
+    if(!prod[pk]) prod[pk]={venta:0,margen:0,cant:0,fam:r.hiper||""};
+    prod[pk].margen+=r.margen; if(r.neto>0){ prod[pk].venta+=r.neto; prod[pk].cant+=r.cant; }
+  });
+  const mk=o=>({...o, mpct: o.venta? o.margen/o.venta*100 : 0});
+  return {
+    cli: Object.entries(cli).map(([name,v])=>({name,...mk(v)})),
+    prod: Object.entries(prod).map(([name,v])=>({name,...mk(v)})),
+  };
+}
+// estadística Pareto sobre un arreglo, según métrica ("venta" | "margen")
+function pareto(arr,key){
+  const list=arr.filter(o=>o[key]>0).sort((a,b)=>b[key]-a[key]);
+  const tot=list.reduce((s,o)=>s+o[key],0);
+  let cum=0; const withCum=list.map(o=>{ cum+=o[key]; return {...o, cum, cumPct: tot?cum/tot*100:0, share: tot?o[key]/tot*100:0}; });
+  let n80=0; for(const o of withCum){ n80++; if(o.cumPct>=80) break; }
+  if(!withCum.length) n80=0;
+  const topShare=m=>{ const t=withCum.slice(0,m).reduce((s,o)=>s+o[key],0); return tot?t/tot*100:0; };
+  return {list:withCum, tot, n80, total:list.length, top5:topShare(5), top10:topShare(10)};
+}
+// gráfico de Pareto (barras de la métrica + curva acumulada + línea 80%)
+function paretoSVG(par,key){
+  const top=par.list.slice(0,20);
+  if(!top.length) return '<div class="empty">Sin datos en el período.</div>';
+  const W=1000,H=148,padB=14,padT=10,padL=4,padR=4;
+  const n=top.length, bw=(W-padL-padR)/n, plotH=H-padB-padT;
+  const maxV=Math.max(...top.map(o=>o[key]))||1;
+  const barCol=key==="margen"?"#0E7A4B":"#FF0A00";
+  let bars=""; const pts=[];
+  top.forEach((o,i)=>{
+    const bh=(o[key]/maxV)*plotH, x=padL+i*bw, y=padT+plotH-bh;
+    bars+=`<rect x="${(x+bw*0.15).toFixed(1)}" y="${y.toFixed(1)}" width="${(bw*0.70).toFixed(1)}" height="${Math.max(0,bh).toFixed(1)}" rx="2" fill="${barCol}" opacity="0.85"><title>${o.name.replace(/"/g,"&quot;")}: ${CLP(o[key])} · ${o.share.toFixed(1)}% (acum ${o.cumPct.toFixed(1)}%)</title></rect>`;
+    pts.push([(x+bw/2).toFixed(1), (padT+plotH-(o.cumPct/100)*plotH).toFixed(1)]);
+  });
+  const y80=(padT+plotH-0.8*plotH).toFixed(1);
+  const guide=`<line x1="${padL}" y1="${y80}" x2="${W-padR}" y2="${y80}" stroke="#9A9AA0" stroke-dasharray="4 4" stroke-width="1"/><text x="${W-padR}" y="${(y80-4)}" font-size="10" fill="#9A9AA0" text-anchor="end">80%</text>`;
+  const base=`<line x1="${padL}" y1="${padT+plotH}" x2="${W-padR}" y2="${padT+plotH}" stroke="#E6E6E8"/>`;
+  const line=`<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>`;
+  const dots=pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2" fill="#1A1A1A"/>`).join("");
+  return `<svg class="pareto" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${base}${guide}${bars}${line}${dots}</svg>`;
+}
+function mCls(mpct,avg){ if(avg<=0) return "mmid"; if(mpct>=avg) return "mgood"; if(mpct<avg*0.7) return "mbad"; return "mmid"; }
+function contribTable(par,key,isProd,avg){
+  const rows=par.list.slice(0,15);
+  if(!rows.length) return '<div class="empty">Sin datos en el período.</div>';
+  const mLbl=key==="margen"?"Margen":"Venta";
+  let h=`<div class="tblwrap"><table><thead><tr><th>#</th><th>${isProd?"Producto (SKU)":"Cliente"}</th>${isProd?'<th>Familia</th>':''}<th class="num">${mLbl}</th><th class="num">% part.</th><th class="num">% acum.</th><th class="num">Margen %</th></tr></thead><tbody>`;
+  rows.forEach((o,i)=>{
+    h+=`<tr><td class="mini">${i+1}</td><td>${o.name}</td>${isProd?`<td class="mini">${o.fam||""}</td>`:''}<td class="num"><b>${CLP(o[key])}</b></td><td class="num mtd">${o.share.toFixed(1)}%</td><td class="num mtd">${o.cumPct.toFixed(1)}%</td><td class="num ${mCls(o.mpct,avg)}">${o.mpct.toFixed(1)}%</td></tr>`;
+  });
+  h+="</tbody></table></div>";
+  if(par.list.length>15) h+=`<div class="pane-note">Mostrando 15 de ${par.list.length} ${isProd?"productos":"clientes"} con ${key}.</div>`;
+  return h;
+}
+function renderContrib(p){
+  const d=contribData(curVendor,p);
+  const cV=pareto(d.cli,"venta"),  cM=pareto(d.cli,"margen");
+  const pV=pareto(d.prod,"venta"), pM=pareto(d.prod,"margen");
+  const avg=kpis(curRows(curVendor,p)).margenPct||0;
+  $("contribTag").textContent=p.curLbl;
+  const key=contribMetric;
+  const cA=key==="margen"?cM:cV, pA=key==="margen"?pM:pV;
+  const pct=(x,t)=>t?Math.round(x/t*100):0;
+  $("contribBox").innerHTML=`
+    <div class="contrib-intro">
+      <div style="max-width:560px">Al final <b>vivimos del margen, no de la venta</b>. Acá ves de dónde viene la contribución del vendedor y qué tan concentrada está: si depende de pocos clientes o pocos SKU, el riesgo sube. En las tablas, el <b>margen %</b> en rojo marca clientes o productos que dejan poco respecto al promedio del vendedor (${avg.toFixed(1)}%).</div>
+      <div class="segmented" id="contribSeg">
+        <button class="seg ${key==="margen"?"on":""}" data-m="margen">Margen (contribución)</button>
+        <button class="seg ${key==="venta"?"on":""}" data-m="venta">Venta</button>
+      </div>
+    </div>
+    <div class="concentr">
+      <div class="ch">Concentración (regla 80/20)</div><div class="ch" style="text-align:right">Por venta</div><div class="ch" style="text-align:right">Por margen</div>
+      <div class="cl">Clientes que explican el 80%</div>
+        <div class="cv">${cV.n80} <span class="sm">de ${cV.total} · ${pct(cV.n80,cV.total)}%</span></div>
+        <div class="cv hl">${cM.n80} <span class="sm">de ${cM.total} · ${pct(cM.n80,cM.total)}%</span></div>
+      <div class="cl">Productos (SKU) que explican el 80%</div>
+        <div class="cv">${pV.n80} <span class="sm">de ${pV.total} · ${pct(pV.n80,pV.total)}%</span></div>
+        <div class="cv hl">${pM.n80} <span class="sm">de ${pM.total} · ${pct(pM.n80,pM.total)}%</span></div>
+      <div class="cl">Los 5 mayores clientes concentran</div>
+        <div class="cv">${cV.top5.toFixed(0)}%</div><div class="cv hl">${cM.top5.toFixed(0)}%</div>
+      <div class="cl">Los 10 mayores productos concentran</div>
+        <div class="cv">${pV.top10.toFixed(0)}%</div><div class="cv hl">${pM.top10.toFixed(0)}%</div>
+    </div>
+    <div class="cblock">
+      <div class="ct">Contribución por cliente <span class="cn">— ordenado por ${key==="margen"?"margen":"venta"} · top 15</span></div>
+      ${paretoSVG(cA,key)}
+      ${contribTable(cA,key,false,avg)}
+    </div>
+    <div class="cblock">
+      <div class="ct">Contribución por producto (SKU) <span class="cn">— ordenado por ${key==="margen"?"margen":"venta"} · top 15</span></div>
+      ${paretoSVG(pA,key)}
+      ${contribTable(pA,key,true,avg)}
+    </div>`;
+  $("contribSeg").querySelectorAll(".seg").forEach(b=>b.onclick=()=>{ contribMetric=b.dataset.m; renderContrib(p); });
+}
+
+/* ---------- Clients (cartera) ---------- */
+function renderClients(p){
+  const a=carteraAnalysis(curVendor,p);
+  const tabsEl=$("cliTabs"), panesEl=$("cliPanes");
+  if(p.prevY==null){
+    // solo cartera del año, sin comparación
+    tabsEl.innerHTML=`<div class="tab on">Cartera ${a.curY}<span class="cnt">${a.nuevos.length+a.mantiene.length}</span></div>`;
+    const all=[...a.mantiene,...a.nuevos].sort((x,y)=>y.cur-x.cur);
+    panesEl.innerHTML=`<div class="tabpane on">${tableClients(all,[["Cliente","c"],["Venta","cur","$"],["Última compra","ult","mes"]])}</div>`;
+    return;
+  }
+  const defs=[
+    {id:"mant", lb:"En seguimiento", cnt:a.mantiene.length, alert:false,
+     note:`Clientes que compraron en ${a.prevY} y volvieron en ${a.curY}. Ojo con los que caen fuerte año contra año.`,
+     rows:a.mantiene, cols:[["Cliente","c"],[`Venta ${a.prevY}`,"prev","$"],[`Venta ${a.curY}`,"cur","$"],["Var.","__d","d"],["Últ.","ult","mes"]]},
+    {id:"fuga", lb:"En fuga", cnt:a.fuga.length, alert:true,
+     note:`Clientes que compraron en ${a.prevY} y todavía no registran compra en ${a.curY}. Cartera a recuperar — prioriza por monto.`,
+     rows:a.fuga, cols:[["Cliente","c"],[`Venta ${a.prevY}`,"prev","$"],["Última compra","ult","mes"]]},
+    {id:"new", lb:"Nuevos", cnt:a.nuevos.length, alert:false,
+     note:`Clientes captados en ${a.curY} que no compraban en ${a.prevY}. Cobertura nueva del vendedor.`,
+     rows:a.nuevos, cols:[["Cliente","c"],[`Venta ${a.curY}`,"cur","$"],["1ª/últ. compra","ult","mes"]]},
+  ];
+  tabsEl.innerHTML=defs.map((d,i)=>`<div class="tab ${d.alert?'alert':''} ${i===0?'on':''}" data-t="${d.id}">${d.lb}<span class="cnt">${d.cnt}</span></div>`).join("");
+  panesEl.innerHTML=defs.map((d,i)=>`<div class="tabpane ${i===0?'on':''}" data-p="${d.id}"><div class="pane-note">${d.note}</div>${tableClients(d.rows,d.cols,a.curY)}</div>`).join("");
+  tabsEl.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+    tabsEl.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));
+    panesEl.querySelectorAll(".tabpane").forEach(x=>x.classList.toggle("on",x.dataset.p===t.dataset.t));
+  });
+}
+function tableClients(rows,cols){
+  if(!rows.length) return '<div class="empty">Sin clientes en esta categoría. 👍</div>';
+  let h=`<div class="tblwrap"><table><thead><tr>${cols.map(c=>`<th class="${['$','d','mes'].includes(c[2])?'num':''}">${c[0]}</th>`).join("")}</tr></thead><tbody>`;
+  rows.slice(0,300).forEach(r=>{
+    h+="<tr>"+cols.map(c=>{
+      const [lb,key,typ]=c;
+      if(typ==="$") return `<td class="num">${CLP(r[key]||0)}</td>`;
+      if(typ==="mes") return `<td class="num mini">${r.ult?MES[r.ult-1]:"—"}</td>`;
+      if(typ==="d"){ const d=r.prev? (r.cur-r.prev)/Math.abs(r.prev)*100 : null; return `<td class="num">${dpill(d)}</td>`; }
+      return `<td>${r[key]||""}</td>`;
+    }).join("")+"</tr>";
+  });
+  h+="</tbody></table></div>";
+  if(rows.length>300) h+=`<div class="pane-note">Mostrando 300 de ${rows.length}.</div>`;
+  return h;
+}
+
+/* ---------- Products ---------- */
+function renderProds(p){
+  const rows=curRows(curVendor,p).filter(r=>r.neto>0);
+  const avg=kpis(curRows(curVendor,p)).margenPct||0;
+  const byP={};
+  rows.forEach(r=>{
+    const k=r.prod||"(sin producto)";
+    if(!byP[k]) byP[k]={venta:0,cant:0,margen:0,fam:r.hiper,cli:new Set()};
+    byP[k].venta+=r.neto; byP[k].cant+=r.cant; byP[k].margen+=r.margen;
+    if(r.cli) byP[k].cli.add(r.cli);
+  });
+  const arr=Object.entries(byP).sort((a,b)=>b[1].venta-a[1].venta).slice(0,40);
+  $("prodTag").textContent=`Top ${arr.length}`;
+  let h=`<thead><tr><th>#</th><th>Producto</th><th>Familia</th><th class="num">Clientes</th><th class="num">Cantidad</th><th class="num">Venta</th><th class="num">Margen</th><th class="num">Margen %</th></tr></thead><tbody>`;
+  arr.forEach((o,i)=>{
+    const v=o[1], mpct=v.venta? v.margen/v.venta*100 : 0;
+    h+=`<tr><td class="mini">${i+1}</td><td>${o[0]}</td><td class="mini">${v.fam||""}</td><td class="num">${v.cli.size}</td><td class="num">${(v.cant||0).toLocaleString("es-CL")}</td><td class="num"><b>${CLP(v.venta)}</b></td><td class="num">${CLP(v.margen)}</td><td class="num ${mCls(mpct,avg)}">${mpct.toFixed(1)}%</td></tr>`;
+  });
+  $("prodTable").innerHTML=h+"</tbody>";
+}
+
+/* ============================================================
+   Exportar ficha a Excel
+   ============================================================ */
+function exportFicha(){
+  const p=PERIODS[curPeriod];
+  const cur=kpis(curRows(curVendor,p)), prev=prevKpis(curVendor,p);
+  const a=carteraAnalysis(curVendor,p);
+  const wb=XLSX.utils.book_new();
+  // resumen
+  const res=[["Ficha de desempeño — Venta Empresa"],["Vendedor",dispName(curVendor)],["Período",p.curLbl],[]];
+  res.push(["Indicador", p.prevLbl||"", p.curLbl, "Variación %"]);
+  const add=(nm,a2,b,pts)=>res.push([nm, prev?(pts?prev[a2]:prev[a2]):"", cur[a2], prev? (((cur[a2]-prev[a2])/(Math.abs(prev[a2])||1)*100).toFixed(1)):""]);
+  res.push(["Venta neta", prev?prev.ventaNeta:"", cur.ventaNeta, prev?((cur.ventaNeta-prev.ventaNeta)/(Math.abs(prev.ventaNeta)||1)*100).toFixed(1):""]);
+  res.push(["Margen $", prev?prev.margen:"", cur.margen, ""]);
+  res.push(["Margen %", prev?prev.margenPct.toFixed(1):"", cur.margenPct.toFixed(1), ""]);
+  res.push(["Facturas", prev?prev.nFac:"", cur.nFac, ""]);
+  res.push(["Ticket promedio", prev?Math.round(prev.ticket):"", Math.round(cur.ticket), ""]);
+  res.push(["Clientes atendidos", prev?prev.nCli:"", cur.nCli, ""]);
+  res.push(["Frecuencia", prev?prev.frecuencia.toFixed(1):"", cur.frecuencia.toFixed(1), ""]);
+  res.push(["Familias vendidas", prev?prev.nFamilias:"", cur.nFamilias, ""]);
+  res.push(["Devoluciones $", prev?prev.dev:"", cur.dev, ""]);
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(res), "Resumen");
+  // carteras
+  const shNew=[["Cliente","Venta "+a.curY,"Últ. mes"], ...a.nuevos.map(r=>[r.c,Math.round(r.cur),r.ult])];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(shNew), "Clientes nuevos");
+  if(a.prevY!=null){
+    const shF=[["Cliente","Venta "+a.prevY,"Últ. mes"], ...a.fuga.map(r=>[r.c,Math.round(r.prev),r.ult])];
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(shF), "Clientes en fuga");
+    const shM=[["Cliente","Venta "+a.prevY,"Venta "+a.curY,"Var %"], ...a.mantiene.map(r=>[r.c,Math.round(r.prev),Math.round(r.cur),((r.cur-r.prev)/(Math.abs(r.prev)||1)*100).toFixed(1)])];
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(shM), "Clientes seguimiento");
+  }
+  // mix
+  const rows=curRows(curVendor,p).filter(r=>r.neto>0); const bf={};
+  rows.forEach(r=>{const f=r.hiper||"(s/f)"; bf[f]=(bf[f]||0)+r.neto;});
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([["Familia","Venta"],...Object.entries(bf).sort((a,b)=>b[1]-a[1]).map(([f,v])=>[f,Math.round(v)])]), "Mix");
+  // contribución y concentración
+  const d=contribData(curVendor,p);
+  const cV=pareto(d.cli,"venta"), cM=pareto(d.cli,"margen");
+  const pV=pareto(d.prod,"venta"), pM=pareto(d.prod,"margen");
+  const conc=[
+    ["Concentración (regla 80/20)","Por venta","Por margen"],
+    ["Clientes para el 80%", cV.n80, cM.n80],
+    ["Total clientes con movimiento", cV.total, cM.total],
+    ["Productos (SKU) para el 80%", pV.n80, pM.n80],
+    ["Total productos (SKU)", pV.total, pM.total],
+    ["Peso 5 mayores clientes (%)", +cV.top5.toFixed(1), +cM.top5.toFixed(1)],
+    ["Peso 10 mayores productos (%)", +pV.top10.toFixed(1), +pM.top10.toFixed(1)],
+  ];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(conc), "Concentración");
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(
+    [["#","Cliente","Margen","Venta","Margen %","% part. margen","% acum. margen"],
+     ...cM.list.map((o,i)=>[i+1,o.name,Math.round(o.margen),Math.round(o.venta),+o.mpct.toFixed(1),+o.share.toFixed(1),+o.cumPct.toFixed(1)])]
+  ), "Margen por cliente");
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(
+    [["#","Producto (SKU)","Familia","Margen","Venta","Margen %","% part. margen","% acum. margen"],
+     ...pM.list.map((o,i)=>[i+1,o.name,o.fam||"",Math.round(o.margen),Math.round(o.venta),+o.mpct.toFixed(1),+o.share.toFixed(1),+o.cumPct.toFixed(1)])]
+  ), "Margen por producto");
+  XLSX.writeFile(wb, `Ficha_${curVendor}_${p.curY}.xlsx`);
+}
+
+/* ============================================================
+   Ovidator — diagnóstico IA (opcional, vía Netlify Function)
+   ============================================================ */
+function coachPayload(){
+  const p=PERIODS[curPeriod];
+  const cur=kpis(curRows(curVendor,p)), prev=prevKpis(curVendor,p);
+  const a=carteraAnalysis(curVendor,p);
+  const rows=curRows(curVendor,p).filter(r=>r.neto>0); const bf={};
+  rows.forEach(r=>{const f=r.hiper||"(s/f)"; bf[f]=(bf[f]||0)+r.neto;});
+  const mix=Object.entries(bf).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([f,v])=>({familia:f,venta:Math.round(v)}));
+  const dc=contribData(curVendor,p);
+  const cV=pareto(dc.cli,"venta"), cM=pareto(dc.cli,"margen");
+  const pV=pareto(dc.prod,"venta"), pM=pareto(dc.prod,"margen");
+  const avgM=cur.margenPct||0;
+  const bajoMargen=cV.list.slice(0,12).filter(o=>o.venta>0 && avgM>0 && o.mpct<avgM*0.7).slice(0,4)
+    .map(o=>({cliente:o.name,venta:Math.round(o.venta),margenPct:+o.mpct.toFixed(1)}));
+  const fmt=k=>k?({ventaNeta:Math.round(k.ventaNeta),margenPct:+k.margenPct.toFixed(1),nCli:k.nCli,ticket:Math.round(k.ticket),nFac:k.nFac,frecuencia:+k.frecuencia.toFixed(1),nFamilias:k.nFamilias,devPct:+k.devPct.toFixed(1)}):null;
+  return {
+    vendedor:dispName(curVendor), periodo:p.curLbl, periodoPrev:p.prevLbl||null,
+    actual:fmt(cur), previo:fmt(prev),
+    mix,
+    nuevos:a.nuevos.length, enFuga:a.fuga.length, mantiene:a.mantiene.length,
+    topFuga:a.fuga.slice(0,8).map(r=>({cliente:r.c,venta:Math.round(r.prev)})),
+    topNuevos:a.nuevos.slice(0,6).map(r=>({cliente:r.c,venta:Math.round(r.cur)})),
+    margenPctVendedor:+avgM.toFixed(1),
+    concentracion:{
+      clientes_para_80_venta:cV.n80, clientes_para_80_margen:cM.n80, total_clientes:cV.total,
+      productos_para_80_venta:pV.n80, productos_para_80_margen:pM.n80, total_productos:pV.total,
+      peso_top5_clientes_venta:+cV.top5.toFixed(0), peso_top5_clientes_margen:+cM.top5.toFixed(0),
+      peso_top10_productos_margen:+pM.top10.toFixed(0),
+    },
+    topMargenClientes:cM.list.slice(0,6).map(o=>({cliente:o.name,margen:Math.round(o.margen),margenPct:+o.mpct.toFixed(1)})),
+    topMargenProductos:pM.list.slice(0,6).map(o=>({producto:o.name,margen:Math.round(o.margen),margenPct:+o.mpct.toFixed(1)})),
+    clientesAltoVolumenBajoMargen:bajoMargen,
+  };
+}
+async function runCoach(){
+  const out=$("coachOut"), btn=$("btnCoach");
+  btn.disabled=true; btn.innerHTML='<span class="spin"></span> Analizando…';
+  out.innerHTML='<div class="empty"><span class="spin" style="border-color:rgba(255,10,0,.25);border-top-color:var(--rojo)"></span> Ovidator está leyendo la gestión del vendedor…</div>';
+  try{
+    const r=await fetch("/.netlify/functions/coach",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(coachPayload())});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    const j=await r.json();
+    out.innerHTML=mdToHtml(j.text||j.output||"(sin respuesta)");
+  }catch(e){
+    out.innerHTML=`<div class="note" style="margin:0">
+      <b>El diagnóstico IA todavía no está activo.</b> El tablero funciona completo sin esto. Para encenderlo, sube la función <code>netlify/functions/coach.js</code> (incluida en el paquete) y define en Netlify la variable <code>ANTHROPIC_API_KEY</code> (opcional <code>COACH_MODEL</code>). Detalle técnico: ${e.message}.
+    </div>`;
+  }finally{ btn.disabled=false; btn.innerHTML='✦ Generar diagnóstico'; }
+}
+function mdToHtml(t){
+  const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const lines=esc(t).split(/\n/); let html="", inUl=false;
+  for(let ln of lines){
+    if(/^#{1,4}\s/.test(ln)){ if(inUl){html+="</ul>";inUl=false;} html+="<h4>"+ln.replace(/^#{1,4}\s/,"")+"</h4>"; continue; }
+    if(/^\s*[-*]\s/.test(ln)){ if(!inUl){html+="<ul>";inUl=true;} html+="<li>"+ln.replace(/^\s*[-*]\s/,"").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")+"</li>"; continue; }
+    if(inUl){html+="</ul>";inUl=false;}
+    if(ln.trim()==="") continue;
+    html+="<p>"+ln.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")+"</p>";
+  }
+  if(inUl)html+="</ul>";
+  return html;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+DESEMPEÑO VENTA EMPRESA · Ferretería Oviedo
+============================================
+
+CONTENIDO
+  index.html                    → El tablero (funciona solo, sin servidor)
+  netlify/functions/coach.js    → Diagnóstico IA "Ovidator" (opcional)
+
+USO INMEDIATO (sin deploy)
+  Abre index.html en el navegador y sube el Excel de ventas por vendedor.
+  Todo el cálculo ocurre en tu equipo; el archivo no se sube a ningún lado.
+
+DEPLOY EN NETLIFY (como el resto de tus apps)
+  1. Sube ambos archivos a un repo de GitHub respetando la carpeta
+     netlify/functions/  (el root debe tener index.html).
+  2. Conecta el repo a Netlify → deploy automático.
+  3. Para encender el diagnóstico IA, en Netlify → Site settings →
+     Environment variables, agrega:
+        ANTHROPIC_API_KEY = (tu key)
+        COACH_MODEL       = claude-haiku-4-5-20251001   (opcional)
+     Deja SIN marcar el flag "secret" (choca con el scope de funciones en el free tier).
+  El tablero funciona completo aunque no configures la función.
+
+QUÉ MIDE
+  Por vendedor y período (comparación año contra año, mismo tramo):
+  venta neta, margen $ y %, N° facturas, ticket promedio, clientes atendidos,
+  frecuencia (fact./cliente), amplitud de mix, devoluciones (NC).
+  Cartera: clientes nuevos, en seguimiento y EN FUGA (compraban el año
+  anterior y aún no vuelven), priorizados por monto → accionable para la 1:1.
+  Mix por familia, evolución mensual y top productos.
+
+  CONTRIBUCIÓN Y CONCENTRACIÓN (panel nuevo)
+  El negocio vive del margen, no de la venta. Este panel muestra:
+  - Concentración 80/20: cuántos clientes y cuántos productos (SKU)
+    explican el 80% de la venta y del margen, y el peso de los mayores.
+  - De dónde viene la contribución: margen por cliente y margen por
+    producto (Pareto con curva acumulada), con el margen % de cada uno.
+  - Marca en rojo los clientes/productos de alto volumen pero bajo margen.
+  Interruptor Margen / Venta para ver ambas miradas. Todo se exporta a
+  Excel (hojas Concentración, Margen por cliente, Margen por producto).
+
+NOMBRES DE VENDEDORES
+  El ERP entrega logins (RMORAR, NACEVEDO…). Para mostrar nombres reales,
+  edita el objeto VENDOR_NAMES al inicio del <script> en index.html.
